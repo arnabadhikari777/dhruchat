@@ -1,0 +1,24 @@
+.overlay { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding: calc(24px + env(safe-area-inset-top, 0px)) 20px calc(28px + env(safe-area-inset-bottom, 0px)); background: radial-gradient(120% 80% at 50% 0%, #135a6c 0%, #08242d 70%); color: #fff; }
+.top { text-align: center; display: grid; gap: 6px; justify-items: center; }
+.name { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
+.status { color: rgba(255,255,255,.78); font-size: 16px; font-variant-numeric: tabular-nums; }
+.quality { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.quality i { width: 4px; background: var(--star); border-radius: 2px; }
+.stage { display: grid; place-items: center; width: 100%; }
+.pulse { border-radius: 50%; animation: ring 1.8s ease-out infinite; }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(240,160,46,.45); } 100% { box-shadow: 0 0 0 38px rgba(240,160,46,0); } }
+.video { width: 100%; max-width: 420px; aspect-ratio: 3 / 4; border-radius: 22px; background: #0b1f26; display: grid; place-items: center; position: relative; overflow: hidden; }
+.self { position: absolute; right: 10px; bottom: 10px; width: 84px; height: 112px; border-radius: 12px; background: #17404d; display: grid; place-items: center; font-size: 12px; border: 1px solid rgba(255,255,255,.25); }
+.controls { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.ctl { display: grid; justify-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,.85); }
+.round { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); color: #fff; }
+.round[aria-pressed='true'] { background: #fff; color: #08242d; }
+.round.end, .round.decline { background: var(--danger); }
+.round.accept { background: var(--ok); }
+.incomingRow { display: flex; gap: 56px; }
+
+.item { display: flex; align-items: center; gap: 12px; padding: 12px 8px 12px 14px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.item .main { flex: 1; min-width: 0; display: grid; }
+.item .sub { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.item .missed { color: var(--danger); }
+.dev { margin: 16px; display: grid; }

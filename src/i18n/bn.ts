@@ -1,0 +1,28 @@
+import type { TKey } from './en';
+
+export const bn: Record<TKey, string> = {
+  nav_chats: 'চ্যাট', nav_calls: 'কল', nav_people: 'মানুষ', nav_settings: 'সেটিংস',
+  search: 'খুঁজুন', cancel: 'বাতিল', save: 'পরিবর্তন সংরক্ষণ', back: 'পেছনে', loading: 'লোড হচ্ছে…',
+  login_title: 'স্বাগতম', login_cta: 'লগ ইন', register_title: 'অ্যাকাউন্ট খুলুন', register_cta: 'অ্যাকাউন্ট তৈরি করুন',
+  name: 'পুরো নাম', username: 'ইউজারনেম', email: 'ইমেইল', password: 'পাসওয়ার্ড', identifier: 'ইউজারনেম বা ইমেইল',
+  forgot: 'পাসওয়ার্ড ভুলে গেছেন?', no_account: 'ধ্রুতে নতুন? অ্যাকাউন্ট খুলুন', have_account: 'আগে থেকেই অ্যাকাউন্ট আছে? লগ ইন করুন',
+  verify_title: 'কোড লিখুন', verify_hint: '৬ সংখ্যার কোড পাঠানো হয়েছে', verify_cta: 'যাচাই করুন',
+  forgot_title: 'পাসওয়ার্ড রিসেট', forgot_cta: 'রিসেট লিংক পাঠান', forgot_sent: 'ইমেইলটির অ্যাকাউন্ট থাকলে রিসেট লিংক পাঠানো হচ্ছে।',
+  sign_out: 'সাইন আউট',
+  chats_title: 'চ্যাট', chats_empty: 'এখনো কোনো চ্যাট নেই। “মানুষ” থেকে কাউকে খুঁজে শুরু করুন।', select_chat: 'কথা শুরু করতে একটি চ্যাট বেছে নিন',
+  type_message: 'বার্তা', typing: 'লিখছেন…', online: 'অনলাইন', last_seen: 'সর্বশেষ দেখা',
+  reply: 'উত্তর', copy: 'কপি', delete: 'মুছুন', deleted_msg: 'এই বার্তা মুছে ফেলা হয়েছে', replying_to: 'উত্তর দিচ্ছেন',
+  pin: 'চ্যাট পিন করুন', unpin: 'পিন সরান', mute: 'মিউট', unmute: 'আনমিউট', attach: 'সংযুক্ত করুন',
+  attach_photo: 'ছবি বা ভিডিও', attach_doc: 'ডকুমেন্ট', attach_location: 'লোকেশন', attach_poll: 'পোল', attach_soon: 'সার্ভার যুক্ত হলে চালু হবে।',
+  calls_title: 'কল', calls_empty: 'এখনো কোনো কল নেই।', calling: 'কল করা হচ্ছে…', incoming_voice: 'ভয়েস কল আসছে', incoming_video: 'ভিডিও কল আসছে',
+  call_ended: 'কল শেষ', call_mute: 'মিউট', call_unmute: 'আনমিউট', camera_on: 'ক্যামেরা চালু', camera_off: 'ক্যামেরা বন্ধ', speaker: 'স্পিকার',
+  flip: 'ক্যামেরা ঘোরান', end_call: 'কল শেষ করুন', accept: 'ধরুন', decline: 'কেটে দিন', voice_call: 'ভয়েস কল', video_call: 'ভিডিও কল',
+  missed: 'মিসড', incoming: 'ইনকামিং', outgoing: 'আউটগোয়িং', simulate_incoming: 'ইনকামিং কল সিমুলেট করুন',
+  notifications: 'নোটিফিকেশন', notif_empty: 'সবকিছু দেখা হয়ে গেছে।', clear_notifications: 'নোটিফিকেশন মুছুন', notif_cleared: 'নোটিফিকেশন মুছে ফেলা হয়েছে',
+  people_title: 'মানুষ', people_search: 'নাম বা ইউজারনেম দিয়ে খুঁজুন', message: 'বার্তা', block: 'ব্লক', report: 'রিপোর্ট', no_results: 'কাউকে পাওয়া যায়নি।',
+  settings_title: 'সেটিংস', profile: 'প্রোফাইল', edit_profile: 'প্রোফাইল সম্পাদনা', appearance: 'চেহারা', theme: 'থিম',
+  theme_light: 'হালকা', theme_dark: 'গাঢ়', theme_system: 'সিস্টেম', language: 'ভাষা',
+  sound: 'বার্তার শব্দ', push: 'পুশ নোটিফিকেশন', devices: 'ডিভাইস', change_password: 'পাসওয়ার্ড পরিবর্তন', whats_new: 'নতুন কী',
+  current_password: 'বর্তমান পাসওয়ার্ড', new_password: 'নতুন পাসওয়ার্ড', saved: 'পরিবর্তন সংরক্ষিত', bio: 'পরিচিতি', revoke: 'ডিভাইস সাইন আউট', this_device: 'এই ডিভাইস',
+  not_found: 'এই পাতাটি নেই।', go_home: 'চ্যাটে যান', offline: 'আপনি অফলাইনে আছেন। অনলাইনে ফিরলে বার্তা যাবে।',
+};

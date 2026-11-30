@@ -1,0 +1,8 @@
+.group { margin: 16px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+.row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); color: inherit; min-height: 54px; }
+.row:last-child { border-bottom: 0; }
+a.row:hover, button.row:hover { background: var(--surface-2); }
+.row > .grow { flex: 1; min-width: 0; }
+.me { display: flex; align-items: center; gap: 14px; padding: 18px 16px; color: inherit; }
+.form { display: grid; gap: 14px; padding: 16px; }
+.dangerRow { color: var(--danger); }

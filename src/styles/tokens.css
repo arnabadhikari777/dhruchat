@@ -1,0 +1,47 @@
+:root {
+  --font-ui: 'Figtree', 'Hind Siliguri', system-ui, sans-serif;
+  --font-bn: 'Hind Siliguri', 'Figtree', system-ui, sans-serif;
+
+  --bg: #f1f5f6;
+  --surface: #ffffff;
+  --surface-2: #e7eef0;
+  --ink: #0f2329;
+  --ink-2: #4a6068;
+  --ink-3: #7b9099;
+  --line: #d6e0e3;
+  --brand: #0f5c6e;
+  --brand-strong: #0a4452;
+  --on-brand: #ffffff;
+  --star: #f0a02e;
+  --on-star: #2b1b00;
+  --bubble-out: #0f5c6e;
+  --on-bubble-out: #ffffff;
+  --bubble-in: #ffffff;
+  --danger: #c2383b;
+  --ok: #1e8a5a;
+  --scrim: rgba(8, 24, 30, 0.5);
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-bubble: 18px;
+  --r-pill: 999px;
+
+  --nav-h: 60px;
+  --header-h: 56px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0a1519; --surface: #11222a; --surface-2: #19303a; --ink: #e5eff2; --ink-2: #a3b9c1; --ink-3: #6f8791;
+    --line: #223b46; --brand: #3fb3c9; --brand-strong: #7fd0e0; --on-brand: #04252d;
+    --bubble-out: #1c6f83; --bubble-in: #15303a; --on-bubble-out: #ffffff; --scrim: rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0a1519; --surface: #11222a; --surface-2: #19303a; --ink: #e5eff2; --ink-2: #a3b9c1; --ink-3: #6f8791;
+  --line: #223b46; --brand: #3fb3c9; --brand-strong: #7fd0e0; --on-brand: #04252d;
+  --bubble-out: #1c6f83; --bubble-in: #15303a; --on-bubble-out: #ffffff; --scrim: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}

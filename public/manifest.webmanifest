@@ -1,0 +1,9 @@
+{
+  "name": "Dhru",
+  "short_name": "Dhru",
+  "start_url": "/chats",
+  "display": "standalone",
+  "background_color": "#F2F5F7",
+  "theme_color": "#0F5C6E",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

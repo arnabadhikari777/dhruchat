@@ -1,0 +1,28 @@
+export const en = {
+  nav_chats: 'Chats', nav_calls: 'Calls', nav_people: 'People', nav_settings: 'Settings',
+  search: 'Search', cancel: 'Cancel', save: 'Save changes', back: 'Back', loading: 'Loading…',
+  login_title: 'Welcome back', login_cta: 'Log in', register_title: 'Create your account', register_cta: 'Create account',
+  name: 'Full name', username: 'Username', email: 'Email', password: 'Password', identifier: 'Username or email',
+  forgot: 'Forgot password?', no_account: 'New to Dhru? Create an account', have_account: 'Already have an account? Log in',
+  verify_title: 'Enter your code', verify_hint: 'We sent a 6-digit code to', verify_cta: 'Verify',
+  forgot_title: 'Reset your password', forgot_cta: 'Send reset link', forgot_sent: 'If that email has an account, a reset link is on its way.',
+  sign_out: 'Sign out',
+  chats_title: 'Chats', chats_empty: 'No chats yet. Find someone in People to start one.', select_chat: 'Select a chat to start talking',
+  type_message: 'Message', typing: 'typing…', online: 'online', last_seen: 'last seen',
+  reply: 'Reply', copy: 'Copy', delete: 'Delete', deleted_msg: 'This message was deleted', replying_to: 'Replying to',
+  pin: 'Pin chat', unpin: 'Unpin chat', mute: 'Mute', unmute: 'Unmute', attach: 'Attach',
+  attach_photo: 'Photo or video', attach_doc: 'Document', attach_location: 'Location', attach_poll: 'Poll', attach_soon: 'Available once the server is connected.',
+  calls_title: 'Calls', calls_empty: 'No calls yet.', calling: 'Calling…', incoming_voice: 'Incoming voice call', incoming_video: 'Incoming video call',
+  call_ended: 'Call ended', call_mute: 'Mute', call_unmute: 'Unmute', camera_on: 'Camera on', camera_off: 'Camera off', speaker: 'Speaker',
+  flip: 'Flip camera', end_call: 'End call', accept: 'Accept', decline: 'Decline', voice_call: 'Voice call', video_call: 'Video call',
+  missed: 'Missed', incoming: 'Incoming', outgoing: 'Outgoing', simulate_incoming: 'Simulate incoming call',
+  notifications: 'Notifications', notif_empty: 'You are all caught up.', clear_notifications: 'Clear notifications', notif_cleared: 'Notifications cleared',
+  people_title: 'People', people_search: 'Search by name or username', message: 'Message', block: 'Block', report: 'Report', no_results: 'No one matches that search.',
+  settings_title: 'Settings', profile: 'Profile', edit_profile: 'Edit profile', appearance: 'Appearance', theme: 'Theme',
+  theme_light: 'Light', theme_dark: 'Dark', theme_system: 'System', language: 'Language',
+  sound: 'Message sounds', push: 'Push notifications', devices: 'Devices', change_password: 'Change password', whats_new: 'What’s new',
+  current_password: 'Current password', new_password: 'New password', saved: 'Changes saved', bio: 'Bio', revoke: 'Sign out device', this_device: 'This device',
+  not_found: 'This page does not exist.', go_home: 'Go to chats', offline: 'You are offline. Messages will send when you reconnect.',
+} as const;
+
+export type TKey = keyof typeof en;
