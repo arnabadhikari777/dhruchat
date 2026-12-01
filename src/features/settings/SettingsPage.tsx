@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Avatar, PageHeader, NotificationBell, Segmented, Switch } from '@/components/ui';
+import { Avatar, ConfirmDialog, PageHeader, NotificationBell, Segmented } from '@/components/ui';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { useAuth } from '@/store/auth';
 import { useUi, type Theme } from '@/store/ui';
@@ -16,6 +17,7 @@ export function SettingsPage() {
   const t = useT();
   const { user, logout } = useAuth();
   const ui = useUi();
+  const [confirm, setConfirm] = useState(false);
 
   return (
     <div className={l.page}>
@@ -42,20 +44,26 @@ export function SettingsPage() {
         </div>
 
         <div className={s.group}>
-          <div className={s.row}><span className="grow">{t('sound')}</span><Switch checked={ui.soundOn} onChange={ui.setSound} label={t('sound')} /></div>
-          <div className={s.row}><span className="grow">{t('push')}</span><Switch checked={ui.pushOn} onChange={ui.setPush} label={t('push')} /></div>
+          <LinkRow to="/settings/profile" icon="user" label={t('edit_profile')} />
+          <LinkRow to="/settings/privacy" icon="shield" label={t('privacy')} />
+          <LinkRow to="/settings/notifications" icon="bell" label={t('notif_settings')} />
+          <LinkRow to="/settings/storage" icon="cloud" label={t('storage_media')} />
+          <LinkRow to="/settings/blocked" icon="ban" label={t('blocked_users')} />
         </div>
 
         <div className={s.group}>
           <LinkRow to="/settings/password" icon="lock" label={t('change_password')} />
           <LinkRow to="/settings/devices" icon="device" label={t('devices')} />
+          <LinkRow to="/settings/account" icon="key" label={t('account')} />
           <LinkRow to="/updates" icon="info" label={t('whats_new')} />
+          <LinkRow to="/admin" icon="dashboard" label={t('admin_dashboard')} />
         </div>
 
         <div className={s.group}>
-          <button className={`${s.row} ${s.dangerRow}`} onClick={() => void logout()}><Icon name="logout" />{t('sign_out')}</button>
+          <button className={`${s.row} ${s.dangerRow}`} onClick={() => setConfirm(true)}><Icon name="logout" />{t('sign_out')}</button>
         </div>
       </div>
+      {confirm && <ConfirmDialog title={t('sign_out')} body={t('sign_out_body')} confirmLabel={t('sign_out')} cancelLabel={t('cancel')} onClose={() => setConfirm(false)} onConfirm={() => void logout()} />}
     </div>
   );
 }

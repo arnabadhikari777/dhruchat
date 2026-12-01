@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AuthLayout } from './AuthLayout';
+import { PasswordField } from './PasswordField';
+import { Banner } from '@/components/ui';
 import { useAuth } from '@/store/auth';
 import { useT } from '@/i18n';
 import s from './auth.module.css';
@@ -25,13 +27,12 @@ export function LoginPage() {
 
   return (
     <AuthLayout title={t('login_title')}>
+      <Banner info icon="info">{t('auth_demo_note')}</Banner>
       <form className={s.form} onSubmit={submit}>
         <label className="field"><span>{t('identifier')}</span>
           <input className="input" value={identifier} onChange={(e) => setIdentifier(e.target.value)} autoComplete="username" autoFocus />
         </label>
-        <label className="field"><span>{t('password')}</span>
-          <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
-        </label>
+        <PasswordField value={password} onChange={setPassword} label={t('password')} auto="current-password" />
         {error && <p className="error" role="alert">{error}</p>}
         <button className="btn block" disabled={busy}>{t('login_cta')}</button>
       </form>

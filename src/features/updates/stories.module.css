@@ -1,0 +1,31 @@
+.rail { display: flex; gap: 14px; padding: 8px 16px 14px; overflow-x: auto; background: var(--surface); }
+.item { display: grid; justify-items: center; gap: 4px; min-width: 66px; font-size: 12px; color: var(--ink-2); }
+.ring { padding: 3px; border-radius: 50%; border: 2px solid var(--line); display: grid; }
+.ringOn { border-color: var(--star); }
+.add { width: 64px; height: 64px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; color: var(--brand); }
+.fab { display: none; }
+.viewer { position: fixed; inset: 0; z-index: 80; background: #000; color: #fff; display: grid; grid-template-rows: auto 1fr auto; max-width: 520px; margin: 0 auto; }
+@media (min-width: 900px) { .viewer { inset: 3vh 0; border-radius: 16px; overflow: hidden; } }
+.bars { display: flex; gap: 4px; padding: calc(10px + env(safe-area-inset-top, 0px)) 10px 6px; }
+.bars i { flex: 1; height: 3px; background: rgba(255,255,255,.3); border-radius: 2px; overflow: hidden; }
+.bars i b { display: block; height: 100%; background: #fff; }
+.vhead { display: flex; align-items: center; gap: 10px; padding: 0 10px 8px; }
+.vhead strong { flex: 1; }
+.vhead button { color: #fff; }
+.canvas { position: relative; display: grid; place-items: center; text-align: center; padding: 24px; font-size: 26px; font-weight: 700; overflow: hidden; }
+.canvas img, .canvas video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.canvas p { position: relative; text-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.tapL, .tapR { position: absolute; top: 0; bottom: 0; width: 35%; z-index: 2; }
+.tapL { left: 0; } .tapR { right: 0; width: 65%; }
+.vfoot { padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 8px; }
+.vfoot input { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.25); color: #fff; }
+.reacts { display: flex; gap: 6px; justify-content: center; }
+.reacts button { font-size: 24px; width: 42px; height: 42px; border-radius: 50%; }
+.reacts button[aria-pressed='true'] { background: rgba(255,255,255,.22); }
+.swatches { display: flex; gap: 8px; padding: 0 16px; flex-wrap: wrap; }
+.sw { width: 36px; height: 36px; border-radius: 50%; border: 3px solid transparent; }
+.sw[aria-pressed='true'] { border-color: var(--star); }
+.preview { aspect-ratio: 9 / 14; max-height: 52dvh; margin: 12px auto; border-radius: 16px; overflow: hidden; position: relative; display: grid; place-items: center; width: min(100% - 32px, 320px); color: #fff; text-align: center; padding: 20px; font-weight: 700; font-size: 22px; }
+.preview img, .preview video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.preview p { position: relative; text-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.viewers { font-size: 13px; opacity: .85; display: flex; gap: 6px; align-items: center; }

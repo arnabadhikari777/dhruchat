@@ -33,3 +33,26 @@ export function uid(prefix = 'id'): string {
 export function minutesAgo(n: number): string {
   return new Date(Date.now() - n * 60_000).toISOString();
 }
+
+export function bytes(n: number): string {
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 ** 2) return `${(n / 1024).toFixed(0)} KB`;
+  return `${(n / 1024 ** 2).toFixed(1)} MB`;
+}
+
+export function hoursFromNow(n: number): string {
+  return new Date(Date.now() + n * 3_600_000).toISOString();
+}
+
+export function daysAgo(n: number): string {
+  return minutesAgo(n * 1440);
+}
+
+/** "last seen" wording shared by chat header and profile. */
+export function relTime(iso: string): string {
+  const mins = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60_000));
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins}m ago`;
+  if (mins < 1440) return `${Math.floor(mins / 60)}h ago`;
+  return `${Math.floor(mins / 1440)}d ago`;
+}

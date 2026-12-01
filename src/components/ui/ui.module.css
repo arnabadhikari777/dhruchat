@@ -32,3 +32,40 @@
 .sheetItem { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border-radius: var(--r-md); text-align: left; }
 .sheetItem:hover { background: var(--surface-2); }
 .sheetItem.danger { color: var(--danger); }
+
+/* ── dialogs ── */
+.dialogScrim { position: fixed; inset: 0; z-index: 70; background: var(--scrim); display: grid; place-items: center; padding: 16px; }
+.dialog { width: 100%; max-width: 420px; max-height: 88dvh; overflow-y: auto; background: var(--surface); border-radius: 18px; padding: 20px; display: grid; gap: 14px; animation: pop .18s ease-out; }
+.dialog h2 { font-size: 18px; font-weight: 800; }
+.dialogActions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.fullSheet { position: fixed; inset: 0; z-index: 45; background: var(--bg); display: grid; grid-template-rows: auto 1fr auto; animation: rise .2s ease-out; }
+@media (min-width: 900px) { .fullSheet { inset: 5vh calc(50% - 280px); border-radius: 18px; box-shadow: 0 18px 60px rgba(0,0,0,.4); overflow: hidden; } }
+.fullBody { overflow-y: auto; }
+.fullFoot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); display: flex; gap: 10px; justify-content: flex-end; }
+
+/* ── skeleton / states ── */
+.skelRow { display: flex; gap: 12px; padding: 12px 14px; align-items: center; }
+.skel { background: linear-gradient(90deg, var(--surface-2), var(--line), var(--surface-2)); background-size: 200% 100%; animation: shimmer 1.3s infinite linear; border-radius: 8px; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.errorBox { display: grid; justify-items: center; gap: 12px; padding: 40px 24px; text-align: center; color: var(--ink-2); }
+.errorBox svg { color: var(--danger); }
+.banner { display: flex; gap: 8px; align-items: center; padding: 8px 14px; font-size: 13px; background: color-mix(in srgb, var(--star) 22%, var(--surface)); color: var(--ink); border-bottom: 1px solid var(--line); }
+.banner.info { background: var(--surface-2); }
+
+/* ── misc ── */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--surface-2); font-size: 13px; font-weight: 600; }
+.chip.ok { background: color-mix(in srgb, var(--ok) 20%, var(--surface)); color: var(--ok); }
+.chip.bad { background: color-mix(in srgb, var(--danger) 18%, var(--surface)); color: var(--danger); }
+.progress { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--star); transition: width .15s; }
+.tabs { display: flex; gap: 4px; padding: 0 12px; background: var(--surface); border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs button { padding: 12px 14px; font-weight: 600; color: var(--ink-2); border-bottom: 2px solid transparent; white-space: nowrap; }
+.tabs button[aria-selected='true'] { color: var(--brand); border-color: var(--brand); }
+.listRow { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface); border-bottom: 1px solid var(--line); width: 100%; text-align: left; color: inherit; }
+button.listRow:hover, a.listRow:hover { background: var(--surface-2); }
+.listRow :global(.grow) { flex: 1; min-width: 0; display: grid; }
+.listRow :global(.sub) { color: var(--ink-2); font-size: 13px; }
+.section { padding: 18px 16px 6px; font-size: 13px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px; }
+.textarea { width: 100%; min-height: 90px; resize: vertical; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.sheet.tall { max-height: 85dvh; overflow-y: auto; }

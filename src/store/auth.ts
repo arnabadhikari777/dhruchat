@@ -9,7 +9,7 @@ interface AuthState {
   login(c: Credentials): Promise<void>;
   register(i: RegisterInput): Promise<void>;
   verify(code: string): Promise<void>;
-  updateProfile(patch: Partial<Pick<User, 'name' | 'bio' | 'avatarUrl'>>): Promise<void>;
+  updateProfile(patch: Partial<Pick<User, 'name' | 'bio' | 'avatarUrl' | 'coverUrl'>>): Promise<void>;
   logout(): Promise<void>;
 }
 

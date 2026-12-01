@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
+type RN = ReactNode;
 import { useNavigate } from 'react-router-dom';
 import { Icon, type IconName } from './Icon';
 import { useUi } from '@/store/ui';
@@ -93,10 +94,12 @@ export function Toasts() {
 
 export interface SheetAction { icon: IconName; label: string; onClick(): void; danger?: boolean }
 
-export function ActionSheet({ actions, onClose }: { actions: SheetAction[]; onClose(): void }) {
+export function ActionSheet({ actions, onClose, header }: { actions: SheetAction[]; onClose(): void; header?: ReactNode }) {
+  useEscape(onClose);
   return (
     <div className={s.scrim} onClick={onClose}>
-      <div className={s.sheet} role="menu" onClick={(e) => e.stopPropagation()}>
+      <div className={`${s.sheet} ${s.tall}`} role="menu" onClick={(e) => e.stopPropagation()}>
+        {header}
         {actions.map((a) => (
           <button key={a.label} role="menuitem" type="button" className={`${s.sheetItem} ${a.danger ? s.danger : ''}`} onClick={() => { a.onClick(); onClose(); }}>
             <Icon name={a.icon} /> {a.label}
@@ -106,3 +109,122 @@ export function ActionSheet({ actions, onClose }: { actions: SheetAction[]; onCl
     </div>
   );
 }
+
+/* ───────── Shared building blocks ───────── */
+
+function useEscape(onClose: () => void) {
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, [onClose]);
+}
+
+export function Dialog({ title, children, actions, onClose }: { title: string; children?: RN; actions?: RN; onClose(): void }) {
+  useEscape(onClose);
+  return (
+    <div className={s.dialogScrim} onClick={onClose}>
+      <div className={s.dialog} role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
+        <h2>{title}</h2>
+        {children}
+        {actions && <div className={s.dialogActions}>{actions}</div>}
+      </div>
+    </div>
+  );
+}
+
+export function ConfirmDialog({ title, body, confirmLabel, cancelLabel, danger, onConfirm, onClose }: {
+  title: string; body?: string; confirmLabel: string; cancelLabel: string; danger?: boolean; onConfirm(): void; onClose(): void;
+}) {
+  return (
+    <Dialog
+      title={title} onClose={onClose}
+      actions={<>
+        <button type="button" className="btn ghost" onClick={onClose}>{cancelLabel}</button>
+        <button type="button" className={`btn ${danger ? 'danger' : ''}`} onClick={() => { onConfirm(); onClose(); }}>{confirmLabel}</button>
+      </>}
+    >
+      {body && <p className="muted">{body}</p>}
+    </Dialog>
+  );
+}
+
+/** Full-height sheet (full screen on phones, centered panel on desktop) for forms and pickers. */
+export function FullSheet({ title, onClose, children, footer }: { title: string; onClose(): void; children: RN; footer?: RN }) {
+  const t = useT();
+  useEscape(onClose);
+  return (
+    <div className={s.fullSheet} role="dialog" aria-modal="true" aria-label={title}>
+      <header className={s.header}>
+        <IconButton icon="x" label={t('close')} onClick={onClose} />
+        <h1>{title}</h1>
+      </header>
+      <div className={s.fullBody}>{children}</div>
+      {footer ? <div className={s.fullFoot}>{footer}</div> : <div />}
+    </div>
+  );
+}
+
+export function Skeleton({ rows = 6 }: { rows?: number }) {
+  const t = useT();
+  return (
+    <div aria-busy="true" aria-label={t('loading')}>
+      {Array.from({ length: rows }, (_, i) => (
+        <div key={i} className={s.skelRow}>
+          <div className={s.skel} style={{ width: 44, height: 44, borderRadius: '50%' }} />
+          <div style={{ flex: 1, display: 'grid', gap: 8 }}>
+            <div className={s.skel} style={{ height: 12, width: `${55 + ((i * 13) % 30)}%` }} />
+            <div className={s.skel} style={{ height: 10, width: `${35 + ((i * 17) % 40)}%` }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function ErrorState({ text, onRetry }: { text: string; onRetry?: () => void }) {
+  const t = useT();
+  return (
+    <div className={s.errorBox} role="alert">
+      <Icon name="alert" size={34} />
+      <p>{text}</p>
+      {onRetry && <button type="button" className="btn ghost" onClick={onRetry}><Icon name="refresh" size={18} />{t('retry')}</button>}
+    </div>
+  );
+}
+
+export function Banner({ icon = 'info', children, info }: { icon?: IconName; children: RN; info?: boolean }) {
+  return <div className={`${s.banner} ${info ? s.info : ''}`} role="status"><Icon name={icon} size={18} />{children}</div>;
+}
+
+export function Chip({ children, tone }: { children: RN; tone?: 'ok' | 'bad' }) {
+  return <span className={`${s.chip} ${tone ? s[tone] : ''}`}>{children}</span>;
+}
+
+export function Progress({ value }: { value: number }) {
+  return <div className={s.progress} role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${value}%` }} /></div>;
+}
+
+export function Tabs<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: string }[]; onChange(v: T): void }) {
+  return (
+    <div className={s.tabs} role="tablist">
+      {options.map((o) => <button key={o.value} type="button" role="tab" aria-selected={value === o.value} onClick={() => onChange(o.value)}>{o.label}</button>)}
+    </div>
+  );
+}
+
+export function SectionTitle({ children }: { children: RN }) { return <div className={s.section}>{children}</div>; }
+
+export function Row({ icon, title, sub, right, onClick, danger, to }: { icon?: IconName; title: string; sub?: string; right?: RN; onClick?: () => void; danger?: boolean; to?: string }) {
+  const nav = useNavigate();
+  const inner = (
+    <>
+      {icon && <Icon name={icon} />}
+      <span className="grow"><strong style={danger ? { color: 'var(--danger)' } : undefined}>{title}</strong>{sub && <span className="sub">{sub}</span>}</span>
+      {right}
+    </>
+  );
+  if (onClick || to) return <button type="button" className={s.listRow} onClick={() => (to ? nav(to) : onClick?.())}>{inner}</button>;
+  return <div className={s.listRow}>{inner}</div>;
+}
+export const ui = s;

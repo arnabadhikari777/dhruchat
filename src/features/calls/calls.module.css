@@ -4,14 +4,14 @@
 .status { color: rgba(255,255,255,.78); font-size: 16px; font-variant-numeric: tabular-nums; }
 .quality { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
 .quality i { width: 4px; background: var(--star); border-radius: 2px; }
-.stage { display: grid; place-items: center; width: 100%; }
+.stage { display: grid; place-items: center; align-content: center; gap: 10px; width: 100%; min-height: 0; overflow-y: auto; }
 .pulse { border-radius: 50%; animation: ring 1.8s ease-out infinite; }
 @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(240,160,46,.45); } 100% { box-shadow: 0 0 0 38px rgba(240,160,46,0); } }
-.video { width: 100%; max-width: 420px; aspect-ratio: 3 / 4; border-radius: 22px; background: #0b1f26; display: grid; place-items: center; position: relative; overflow: hidden; }
+.video { width: 100%; max-width: 420px; aspect-ratio: 3 / 4; max-height: 100%; min-height: 0; border-radius: 22px; background: #0b1f26; display: grid; place-items: center; position: relative; overflow: hidden; }
 .self { position: absolute; right: 10px; bottom: 10px; width: 84px; height: 112px; border-radius: 12px; background: #17404d; display: grid; place-items: center; font-size: 12px; border: 1px solid rgba(255,255,255,.25); }
-.controls { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 440px; }
 .ctl { display: grid; justify-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,.85); }
-.round { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); color: #fff; }
+.round { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); color: #fff; }
 .round[aria-pressed='true'] { background: #fff; color: #08242d; }
 .round.end, .round.decline { background: var(--danger); }
 .round.accept { background: var(--ok); }
@@ -22,3 +22,26 @@
 .item .sub { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
 .item .missed { color: var(--danger); }
 .dev { margin: 16px; display: grid; }
+
+/* ── call overlay v2 ── */
+.simBanner { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; text-align: center; font-size: 12px; padding: 4px 8px; background: rgba(240,160,46,.92); color: #2b1b00; font-weight: 600; }
+.netBanner { margin-top: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(194,56,59,.85); font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+.reconnect { background: rgba(240,160,46,.9); color: #2b1b00; }
+.grid { display: grid; gap: 8px; width: 100%; max-width: 520px; grid-template-columns: repeat(2, 1fr); }
+.tile { aspect-ratio: 1; border-radius: 16px; background: #0b1f26; display: grid; place-items: center; position: relative; font-size: 12px; }
+.tile small { position: absolute; left: 8px; bottom: 6px; }
+.selfVideo { position: absolute; right: 10px; bottom: 10px; width: 96px; height: 128px; border-radius: 12px; object-fit: cover; border: 1px solid rgba(255,255,255,.3); background: #17404d; }
+.shareVideo { width: 100%; max-width: 420px; max-height: 22dvh; border-radius: 12px; background: #000; }
+.remoteNote { position: absolute; left: 10px; right: 10px; top: 10px; font-size: 12px; text-align: center; color: rgba(255,255,255,.7); }
+.waiting { position: absolute; left: 12px; right: 12px; bottom: 120px; background: rgba(8,24,30,.96); border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 12px; display: grid; gap: 8px; }
+.waiting .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.demo { position: absolute; right: 10px; top: calc(30px + env(safe-area-inset-top, 0px)); z-index: 3; font-size: 12px; }
+.demo summary { cursor: pointer; opacity: .8; }
+.demo div { position: absolute; right: 0; top: 22px; width: 230px; display: flex; gap: 6px; flex-wrap: wrap; padding: 8px; border-radius: 12px; background: rgba(0,0,0,.85); }
+.demo button { background: rgba(255,255,255,.16); padding: 5px 10px; border-radius: 999px; color: #fff; }
+.mini { position: fixed; right: 12px; top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 60; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: var(--brand); color: var(--on-brand); box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+.errorPane { display: grid; gap: 12px; justify-items: center; text-align: center; max-width: 320px; }
+.errorPane svg { color: var(--star); }
+.devList button { display: flex; gap: 10px; align-items: center; padding: 12px 8px; width: 100%; text-align: left; border-radius: 10px; }
+.devList button[aria-pressed='true'] { background: var(--surface-2); }
+.dialogRow { display: flex; gap: 8px; }

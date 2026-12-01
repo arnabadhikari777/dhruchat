@@ -5,7 +5,7 @@ import { useT } from '@/i18n';
 import s from '@/layout/layout.module.css';
 
 export function ChatsLayout() {
-  const open = !!useMatch('/chats/:chatId');
+  const open = !!useMatch({ path: '/chats/:chatId', end: false });
   return (
     <div className={s.split} data-open={open}>
       <section className={s.list}><ChatList /></section>
