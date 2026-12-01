@@ -21,7 +21,7 @@ export function createMockAuth(): AuthService {
   return {
     async login({ identifier, password }) {
       await wait();
-      if (!identifier.trim() || password.length < 6) throw new Error('Enter your username or email and a password of at least 6 characters.');
+      if (!identifier.trim() || !password) throw new Error('Enter your username or email and password.');
       me = { ...me, name: identifier.includes('@') ? identifier.split('@')[0] : identifier, username: identifier.split('@')[0] };
       return clone(me);
     },
@@ -38,10 +38,10 @@ export function createMockAuth(): AuthService {
     },
     async resendOtp() { await wait(); },
     async requestPasswordReset() { await wait(); },
-    async resetPassword(_t, next) { await wait(); if (next.length < 6) throw new Error('Password needs at least 6 characters.'); },
+    async resetPassword(_t, next) { await wait(); if (!next) throw new Error('Enter a password.'); },
     async changePassword(current, next) {
       await wait();
-      if (current.length < 6 || next.length < 6) throw new Error('Passwords need at least 6 characters.');
+      if (!current || !next) throw new Error('Enter both passwords.');
     },
     async updateProfile(patch) { await wait(); me = { ...me, ...patch }; return clone(me); },
     async logout() { await wait(100); },
@@ -52,7 +52,7 @@ export function createMockAuth(): AuthService {
       const i = sessions.findIndex((s) => s.id === id && !s.current);
       if (i >= 0) sessions.splice(i, 1);
     },
-    async deleteAccount(password) { await wait(); if (password.length < 6) throw new Error('Enter your password to confirm.'); },
+    async deleteAccount(password) { await wait(); if (!password) throw new Error('Enter your password to confirm.'); },
   };
 }
 

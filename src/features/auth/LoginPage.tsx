@@ -30,9 +30,9 @@ export function LoginPage() {
       <Banner info icon="info">{t('auth_demo_note')}</Banner>
       <form className={s.form} onSubmit={submit}>
         <label className="field"><span>{t('identifier')}</span>
-          <input className="input" value={identifier} onChange={(e) => setIdentifier(e.target.value)} autoComplete="username" autoFocus />
+          <input className="input" value={identifier} onChange={(e) => setIdentifier(e.target.value)} autoComplete="username" autoFocus placeholder="test login" />
         </label>
-        <PasswordField value={password} onChange={setPassword} label={t('password')} auto="current-password" />
+        <PasswordField value={password} onChange={setPassword} label={t('password')} auto="current-password" placeholder="test password" />
         {error && <p className="error" role="alert">{error}</p>}
         <button className="btn block" disabled={busy}>{t('login_cta')}</button>
       </form>
